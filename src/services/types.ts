@@ -18,6 +18,23 @@ export interface Measurement {
   confidence: number // 0..1
 }
 
+export type SessionCategory = 'Study' | 'Coding' | 'Work' | 'Other'
+export type GoalOutcome = 'Completed' | 'Partially Completed' | 'Not Completed'
+
+export interface FocusSubtask {
+  id: string
+  title: string
+  completed: boolean
+}
+
+export interface FocusPlan {
+  title?: string
+  category: SessionCategory
+  plannedMinutes: number
+  subtasks: FocusSubtask[]
+  outcome?: GoalOutcome
+}
+
 export interface SessionRecord {
   id: string
   userId: string
@@ -28,6 +45,9 @@ export interface SessionRecord {
   avgAttention: number
   avgConfidence: number
   samples: number
+  /** Optional writes still need to finish; absent on older records. */
+  finalizationPending?: boolean
+  focusPlan?: FocusPlan
 }
 
 export interface DailySummary {

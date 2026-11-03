@@ -13,10 +13,12 @@ function list(userId: string): AppNotification[] {
 
 function add(
   userId: string,
-  input: { title: string; body: string; type?: NotificationType },
+  input: { title: string; body: string; type?: NotificationType; id?: string },
 ): AppNotification {
+  const existing = input.id ? list(userId).find((item) => item.id === input.id) : undefined
+  if (existing) return existing
   const notification: AppNotification = {
-    id: makeId(),
+    id: input.id ?? makeId(),
     title: input.title,
     body: input.body,
     type: input.type ?? 'info',
@@ -25,6 +27,7 @@ function add(
   }
   const next = [notification, ...list(userId)].slice(0, 50)
   storageService.setScoped(userId, 'notifications', next)
+  if (!list(userId).some((item) => item.id === notification.id)) throw new Error('Notification could not be saved.')
   return notification
 }
 

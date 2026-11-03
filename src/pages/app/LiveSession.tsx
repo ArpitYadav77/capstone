@@ -4,11 +4,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Play, Square, ShieldCheck, Camera, Cpu, Send, CameraOff, Loader2 } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import { recommendationService, sessionService, settingsService } from '@/services'
-import type { Measurement, Recommendation, SessionRecord } from '@/services'
+import type { FocusPlan, GoalOutcome, Measurement, Recommendation, SessionRecord } from '@/services'
 import type { NeoMetrics, PerceptionMode } from '@/services/neoTypes'
 import { neoApi } from '@/services/neoApi'
 import { useBrowserCV } from '@/cv/useBrowserCV'
 import { Panel } from '@/components/ui/Panel'
+import { FocusPlanPanel } from '@/components/ui/FocusPlanPanel'
+import { FocusSummary } from '@/components/ui/FocusSummary'
 import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Stat } from '@/components/ui/Stat'
@@ -57,16 +59,27 @@ export function LiveSession() {
   const [running, setRunning] = useState(false)
   const [elapsed, setElapsed] = useState(0)
   const [demoCurrent, setDemoCurrent] = useState<Measurement | null>(null)
-  const [summary, setSummary] = useState<SessionRecord | null>(null)
+  const [summary, setSummary] = useState<SessionRecord | null>(() =>
+    sessionService.listSessions(uid).find((record) => record.finalizationPending || (!!record.focusPlan?.title && !record.focusPlan.outcome)) ?? null,
+  )
+  const [interrupted, setInterrupted] = useState(() => !!sessionService.getCurrent(uid))
+  const [planEnabled, setPlanEnabled] = useState(false)
+  const [plan, setPlan] = useState<FocusPlan>({ title: '', category: 'Study', plannedMinutes: 25, subtasks: [] })
+  const [durationChoice, setDurationChoice] = useState('25')
+  const [customDuration, setCustomDuration] = useState('')
+  const [durationError, setDurationError] = useState(false)
+  const [storageError, setStorageError] = useState<string | null>(null)
   const [history, setHistory] = useState<number[]>([])
   const [deviceMsg, setDeviceMsg] = useState<string | null>(null)
 
   const samplesRef = useRef<Measurement[]>([])
   const intervalRef = useRef<number | null>(null)
   const liveMetricsRef = useRef<NeoMetrics | null>(null)
+  const activeSessionIdRef = useRef<string | null>(null)
 
-  // In-browser camera + MediaPipe pipeline (LIVE mode only).
-  const cv = useBrowserCV(mode === 'LIVE')
+  // The summary replaces the video element. Stop the stream while it is absent
+  // and reinitialize it when the monitor is shown again.
+  const cv = useBrowserCV(mode === 'LIVE' && !summary)
 
   // Keep a ref of the latest metric + a rolling attention timeline.
   useEffect(() => {
@@ -81,10 +94,32 @@ export function LiveSession() {
   }, [])
 
   const start = () => {
+    if (activeSessionIdRef.current) return
+    const minutes = Number(durationChoice === 'custom' ? customDuration : durationChoice)
+    if (planEnabled && (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440)) {
+      setDurationError(true)
+      return
+    }
+    setDurationError(false)
+    setStorageError(null)
+    const focusPlan = planEnabled ? {
+      ...plan, title: plan.title?.trim() || undefined, plannedMinutes: minutes,
+      subtasks: plan.subtasks.map((task) => ({ ...task, title: task.title.trim() })).filter((task) => task.title),
+    } : undefined
+    try {
+      const current = sessionService.startSession(uid, focusPlan)
+      if (sessionService.getCurrent(uid)?.id !== current.id) throw new Error('Local storage is unavailable.')
+      activeSessionIdRef.current = current.id
+    } catch {
+      setStorageError('Could not start the session because local storage is unavailable.')
+      return
+    }
+    const startedAt = sessionService.getCurrent(uid)!.startedAt
+    if (focusPlan) setPlan(focusPlan)
+    setInterrupted(false)
     samplesRef.current = []
     setSummary(null)
     setElapsed(0)
-    sessionService.startSession(uid)
     setRunning(true)
 
     if (mode === 'DEMO') {
@@ -97,7 +132,7 @@ export function LiveSession() {
 
     let e = 0
     intervalRef.current = window.setInterval(() => {
-      e += 1
+      e = Math.max(0, Math.floor((Date.now() - startedAt) / 1000))
       setElapsed(e)
       if (mode === 'DEMO') {
         const m = sessionService.generateSample(e)
@@ -110,12 +145,43 @@ export function LiveSession() {
   }
 
   const stop = () => {
-    if (intervalRef.current) window.clearInterval(intervalRef.current)
-    intervalRef.current = null
-    setRunning(false)
-    if (mode === 'LIVE') neoApi.stopMonitoring().catch(() => undefined)
-    const record = sessionService.endSession(uid, samplesRef.current)
-    setSummary(record)
+    const sessionId = activeSessionIdRef.current
+    if (!sessionId) return
+    try {
+      const record = sessionService.endSession(uid, samplesRef.current, sessionId)
+      if (intervalRef.current) window.clearInterval(intervalRef.current)
+      intervalRef.current = null
+      activeSessionIdRef.current = null
+      setRunning(false)
+      if (mode === 'LIVE') neoApi.stopMonitoring().catch(() => undefined)
+      setSummary(record)
+      setStorageError(null)
+    } catch {
+      setStorageError('The session could not be fully saved. Check browser storage and try ending it again.')
+    }
+  }
+
+  const updatePlan = (next: FocusPlan) => {
+    if (running && activeSessionIdRef.current) {
+      try {
+        sessionService.updateCurrentPlan(uid, activeSessionIdRef.current, next)
+        setStorageError(null)
+      } catch {
+        setStorageError('The checklist could not be saved. Check browser storage and try again.')
+        return
+      }
+    }
+    setPlan(next)
+  }
+
+  const saveOutcome = (outcome: GoalOutcome) => {
+    if (!summary) return
+    try {
+      setSummary(sessionService.confirmOutcome(uid, summary.id, outcome))
+      setStorageError(null)
+    } catch {
+      setStorageError('The outcome could not be saved. Check browser storage and try again.')
+    }
   }
 
   const sendBreak = async () => {
@@ -199,10 +265,12 @@ export function LiveSession() {
         )}
       </div>
 
+      {interrupted && !summary && <p role="status" className="mt-4 rounded-xl border border-warm/30 bg-warm/10 p-4 text-sm text-ink-soft">A previous session was interrupted by leaving or refreshing this page. It cannot be resumed or saved; starting a new session replaces it.</p>}
+      {storageError && <p role="alert" className="mt-4 rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-danger">{storageError}</p>}
       {summary ? (
         <Panel className="mt-6 p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-positive">
-            Session saved
+            {summary.finalizationPending ? 'Session partially saved' : 'Session saved'}
           </p>
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Stat label="Duration" value={fmt(summary.durationSec)} />
@@ -210,15 +278,19 @@ export function LiveSession() {
             <Stat label="Avg Attention" value={`${summary.avgAttention}%`} accent="green" />
             <Stat label="Confidence" value={summary.avgConfidence.toFixed(2)} accent="cyan" />
           </div>
-          <div className="mt-8 flex gap-3">
-            <Button onClick={() => navigate('/app/dashboard')}>Back to dashboard</Button>
-            <Button variant="secondary" onClick={() => setSummary(null)}>
+          {summary.finalizationPending && <p role="alert" className="mt-4 rounded-xl border border-warm/30 bg-warm/10 p-4 text-sm text-ink-soft">The session record was saved, but optional measurements or notifications were not fully saved. This interrupted session cannot be retried after leaving the page.</p>}
+          <FocusSummary record={summary} onSave={saveOutcome} />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button disabled={!!summary.focusPlan?.title && !summary.focusPlan.outcome} onClick={() => navigate('/app/dashboard')}>Back to dashboard</Button>
+            <Button variant="secondary" disabled={!!summary.focusPlan?.title && !summary.focusPlan.outcome} onClick={() => { setSummary(null); setPlanEnabled(false); setPlan({ title: '', category: 'Study', plannedMinutes: 25, subtasks: [] }); setDurationChoice('25'); setCustomDuration('') }}>
               New session
             </Button>
           </div>
         </Panel>
       ) : (
         <>
+          {!running && <label className="mt-5 inline-flex items-center gap-2 text-sm text-ink-soft"><input type="checkbox" checked={planEnabled} onChange={(e) => setPlanEnabled(e.target.checked)} className="h-4 w-4 accent-teal" />Add a focus plan</label>}
+          {planEnabled && <FocusPlanPanel plan={plan} onChange={updatePlan} running={running} durationChoice={durationChoice} onDurationChoice={(value) => { setDurationChoice(value); setDurationError(false) }} customDuration={customDuration} onCustomDuration={(value) => { setCustomDuration(value); setDurationError(false) }} durationError={durationError} />}
           {/* LIVE camera feed + metrics */}
           {mode === 'LIVE' && (
             <motion.div
@@ -359,6 +431,11 @@ export function LiveSession() {
               <p className="mt-4 font-mono text-5xl font-medium tabular-nums text-ink">
                 {fmt(elapsed)}
               </p>
+              {running && planEnabled && <div className="mt-5 w-full max-w-sm text-left">
+                <div className="flex justify-between gap-3 text-xs text-ink-soft"><span>Planned time</span><span>{fmt(elapsed)} / {plan.plannedMinutes} min</span></div>
+                <progress className="mt-2 h-2 w-full overflow-hidden rounded-full accent-teal" value={Math.min(elapsed, plan.plannedMinutes * 60)} max={plan.plannedMinutes * 60} aria-label="Progress toward planned duration" />
+                <p className="mt-2 text-xs text-ink-muted">{elapsed >= plan.plannedMinutes * 60 ? 'Planned time reached. Your session continues until you end it.' : 'Your planned duration is a guide; the session will not stop automatically.'}</p>
+              </div>}
               <div className="mt-8">
                 {running ? (
                   <Button variant="secondary" onClick={stop} leftIcon={<Square className="h-4 w-4" />}>
