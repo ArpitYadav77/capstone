@@ -19,7 +19,9 @@ export {
   moodDistribution,
   averageStress,
   stressDeltas,
+  dailyAverageStress,
 } from './wellbeingService'
+export type { MoodCount, StressDelta, DailyStress } from './wellbeingService'
 export {
   examPlannerService,
   daysUntil,

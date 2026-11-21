@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   averageStress,
+  dailyAverageStress,
   moodDistribution,
   stressDeltas,
   validatePostCheckIn,
@@ -56,6 +57,20 @@ describe('averageStress', () => {
   })
   it('averages and rounds to 1dp', () => {
     expect(averageStress([mk({ stress: 2 }), mk({ stress: 5 }), mk({ stress: 4 })])).toBe(3.7)
+  })
+})
+
+describe('dailyAverageStress', () => {
+  it('averages stress per day and reports 0/empty days', () => {
+    const d1 = new Date(2026, 0, 10, 12).getTime()
+    const d2 = new Date(2026, 0, 11, 9).getTime()
+    const rows = dailyAverageStress(
+      [mk({ createdAt: d1, stress: 2 }), mk({ createdAt: d1, stress: 4 }), mk({ createdAt: d2, stress: 5 })],
+      ['2026-01-10', '2026-01-11', '2026-01-12'],
+    )
+    expect(rows[0]).toMatchObject({ date: '2026-01-10', stress: 3, count: 2 })
+    expect(rows[1]).toMatchObject({ date: '2026-01-11', stress: 5, count: 1 })
+    expect(rows[2]).toMatchObject({ date: '2026-01-12', stress: 0, count: 0 })
   })
 })
 

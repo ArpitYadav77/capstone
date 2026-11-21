@@ -96,6 +96,29 @@ export interface StressDelta {
   delta: number
 }
 
+function dayKey(ts: number): string {
+  const d = new Date(ts)
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+export interface DailyStress {
+  date: string
+  stress: number // average 1–5 for the day (0 when no check-ins)
+  count: number
+}
+
+/** Average self-reported stress per day for the given 'YYYY-MM-DD' keys. */
+export function dailyAverageStress(checkins: CheckIn[], dateKeys: string[]): DailyStress[] {
+  return dateKeys.map((date) => {
+    const dayC = checkins.filter((c) => dayKey(c.createdAt) === date)
+    const stress = dayC.length
+      ? Math.round((dayC.reduce((a, c) => a + c.stress, 0) / dayC.length) * 10) / 10
+      : 0
+    return { date, stress, count: dayC.length }
+  })
+}
+
 export function stressDeltas(checkins: CheckIn[]): StressDelta[] {
   const bySession = new Map<string, { pre?: number; post?: number }>()
   for (const c of checkins) {

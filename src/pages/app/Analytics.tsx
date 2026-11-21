@@ -1,9 +1,17 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Activity, BarChart3, Eye, Layers, Radio, Timer } from 'lucide-react'
+import { Activity, BarChart3, Eye, HeartPulse, Layers, Radio, SmilePlus, Timer } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
-import { analyticsService } from '@/services'
+import {
+  analyticsService,
+  wellbeingService,
+  averageStress,
+  moodDistribution,
+  stressDeltas,
+  dailyAverageStress,
+  moodLabel,
+} from '@/services'
 import type { DailySummary } from '@/services'
 import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
@@ -97,6 +105,38 @@ export function Analytics() {
 
   const mkTrend = (value: number | undefined, goodDirection: 'up' | 'down'): StatTrend | undefined =>
     value === undefined ? undefined : { value, goodDirection }
+
+  // ── Well-being analytics (Module 5) — real check-in data only ──
+  const wellbeing = useMemo(() => {
+    const cutoff = Date.now() - days * 24 * 60 * 60 * 1000
+    const all = wellbeingService.list(uid)
+    const inRange = all.filter((c) => c.createdAt >= cutoff)
+    const dateKeys = rows.map((r) => r.date)
+    const stressSeries = dailyAverageStress(inRange, dateKeys)
+      .filter((d) => d.count > 0)
+      .map((d) => ({ date: d.date, stress: d.stress }))
+    const deltas = stressDeltas(all)
+    const eased = deltas.filter((d) => d.delta < 0).length
+    const maxMood = Math.max(1, ...moodDistribution(inRange).map((m) => m.count))
+    return {
+      count: inRange.length,
+      avgStress: averageStress(inRange),
+      moods: moodDistribution(inRange),
+      maxMood,
+      stressSeries,
+      easedPaired: deltas.length,
+      eased,
+    }
+  }, [uid, days, rows])
+
+  const wellbeingSummary = useMemo(() => {
+    if (wellbeing.count === 0) return null
+    const parts: string[] = []
+    if (!data.isDemo) parts.push(`You logged ${data.totalSessions} study session${data.totalSessions === 1 ? '' : 's'} this period`)
+    if (wellbeing.avgStress != null) parts.push(`your average self-reported stress was ${wellbeing.avgStress}/5`)
+    if (wellbeing.easedPaired > 0) parts.push(`stress eased after ${wellbeing.eased} of ${wellbeing.easedPaired} checked-in session${wellbeing.easedPaired === 1 ? '' : 's'}`)
+    return parts.length ? `${parts.join(', ')}.` : null
+  }, [wellbeing, data.isDemo, data.totalSessions])
 
   return (
     <motion.div
@@ -274,6 +314,107 @@ export function Analytics() {
             />
           </div>
         </Panel>
+      </motion.div>
+
+      {/* Student well-being — self-reported check-in data (real only) */}
+      <motion.div variants={fadeUp} className="mt-8">
+        <div className="flex items-center gap-2.5">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/10 text-teal">
+            <HeartPulse className="h-[18px] w-[18px]" strokeWidth={1.7} />
+          </span>
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Well-being</p>
+            <h2 className="font-display text-xl font-semibold text-ink">Student well-being</h2>
+          </div>
+        </div>
+        {wellbeingSummary && <p className="mt-2 max-w-2xl text-sm text-ink-soft">{wellbeingSummary}</p>}
+
+        {wellbeing.count === 0 ? (
+          <Panel className="mt-4 flex flex-col items-start gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal/10 text-teal">
+                <SmilePlus className="h-5 w-5" strokeWidth={1.7} />
+              </span>
+              <p className="text-sm text-ink-soft">
+                No check-ins in this period yet. Add a quick check-in before a study session to track your
+                mood and stress here.
+              </p>
+            </div>
+            <Button size="sm" variant="secondary" onClick={() => navigate('/app/session')}>
+              Check in
+            </Button>
+          </Panel>
+        ) : (
+          <>
+            <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <Stat
+                label="Avg stress"
+                value={wellbeing.avgStress ?? '—'}
+                unit="/5"
+                accent="warm"
+                icon={Activity}
+              />
+              <Stat label="Check-ins" value={wellbeing.count} accent="teal" icon={SmilePlus} />
+              <Stat
+                label="Stress eased"
+                value={wellbeing.easedPaired > 0 ? `${wellbeing.eased}/${wellbeing.easedPaired}` : '—'}
+                accent="green"
+                icon={HeartPulse}
+                hint={wellbeing.easedPaired > 0 ? 'sessions' : 'need pre + post'}
+              />
+              <Stat label="Focus Minutes" value={data.focusMinutes} unit="min" accent="charcoal" icon={Timer} />
+            </div>
+
+            <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1fr]">
+              {/* Mood distribution */}
+              <Panel chart className="p-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                  Mood distribution
+                </p>
+                <div className="mt-4 space-y-2.5">
+                  {wellbeing.moods.map((m) => (
+                    <div key={m.mood} className="flex items-center gap-3">
+                      <span className="w-28 shrink-0 text-[13px] text-ink-soft">{moodLabel(m.mood)}</span>
+                      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink/[0.06]">
+                        <div
+                          className="h-full rounded-full bg-teal transition-all"
+                          style={{ width: `${(m.count / wellbeing.maxMood) * 100}%` }}
+                        />
+                      </div>
+                      <span className="w-6 shrink-0 text-right text-[13px] tabular-nums text-ink-muted">
+                        {m.count}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+
+              {/* Self-reported stress trend */}
+              <Panel chart className="p-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                  Self-reported stress
+                </p>
+                {wellbeing.stressSeries.length >= 2 ? (
+                  <div className="mt-3">
+                    <AreaLineChart
+                      key={days}
+                      data={wellbeing.stressSeries}
+                      yMax={5}
+                      height={170}
+                      ariaLabel="Self-reported stress over time"
+                      series={[{ key: 'stress', color: '#E7A54A', label: 'Stress', fill: true }]}
+                      tooltipFields={[{ key: 'stress', label: 'Stress', unit: '/5', color: '#E7A54A' }]}
+                    />
+                  </div>
+                ) : (
+                  <p className="mt-4 text-sm text-ink-muted">
+                    Check in on at least two different days to see your stress trend.
+                  </p>
+                )}
+              </Panel>
+            </div>
+          </>
+        )}
       </motion.div>
     </motion.div>
   )
