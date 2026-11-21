@@ -29,6 +29,8 @@ export interface ChatResponse {
 export interface ChatOptions {
   sessionId?: string
   userId?: string
+  /** Derived, sanitized student context (mood/stress/exams/session). No video. */
+  context?: string
 }
 
 export const neoApi = {
@@ -40,6 +42,7 @@ export const neoApi = {
       message,
       sessionId: opts.sessionId,
       userId: opts.userId,
+      context: opts.context,
     })
   },
 

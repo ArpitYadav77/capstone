@@ -62,7 +62,15 @@ chatRouter.post('/', async (req, res) => {
   // Group this conversation under an existing session id, or a fresh one.
   const sessionId = providedSessionId ?? new ObjectId().toHexString()
 
-  const context = await buildContext(userId, providedSessionId)
+  // Optional, client-supplied derived context (mood/stress/exams/session summary).
+  // Sanitize: strip control characters and cap length. Never contains video.
+  const clientContext =
+    typeof body.context === 'string'
+      ? body.context.replace(/[\u0000-\u001F\u007F]+/g, ' ').trim().slice(0, 2000)
+      : ''
+
+  const serverContext = await buildContext(userId, providedSessionId)
+  const context = [serverContext, clientContext].filter(Boolean).join('\n')
 
   let reply: string
   try {

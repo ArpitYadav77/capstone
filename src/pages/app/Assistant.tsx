@@ -3,6 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Mic, MicOff, Send, Volume2 } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import { neoApi } from '@/services/neoApi'
+import {
+  wellbeingService,
+  sessionService,
+  examPlannerService,
+  daysUntil,
+  buildAssistantContext,
+} from '@/services'
 import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -20,8 +27,9 @@ const EXAMPLES = [
   'NEO, how focused am I?',
   'How was my focus today?',
   'Should I take a break?',
-  'Start monitoring.',
-  'Stop monitoring.',
+  "I'm feeling anxious about my exam.",
+  'Help me plan my revision.',
+  'Guide me through a breathing exercise.',
 ]
 
 // Minimal typing for the Web Speech API (not in lib.dom by default).
@@ -64,6 +72,29 @@ export function Assistant() {
 
   useEffect(() => () => window.speechSynthesis?.cancel(), [])
 
+  /** Assemble sanitized, derived context from local data — never any video. */
+  const gatherContext = (): string | undefined => {
+    if (!user) return undefined
+    const uid = user.id
+    const pre = wellbeingService.latest(uid, 'PRE')
+    const recent = sessionService.listSessions(uid)[0]
+    const exams = examPlannerService
+      .list(uid)
+      .filter((e) => daysUntil(e.date) >= 0)
+      .slice(0, 3)
+      .map((e) => ({
+        subject: e.subject,
+        daysUntil: daysUntil(e.date),
+        pendingTopics: e.topics.filter((t) => !t.done).length,
+      }))
+    return buildAssistantContext({
+      mood: pre?.mood,
+      stress: pre?.stress,
+      recentSession: recent ? { avgAttention: recent.avgAttention, avgLoad: recent.avgLoad } : undefined,
+      upcomingExams: exams,
+    })
+  }
+
   const ask = async (text: string) => {
     const message = text.trim()
     if (!message || busy) return
@@ -72,7 +103,11 @@ export function Assistant() {
     setTurns((t) => [...t, { role: 'user', text: message }])
     setBusy(true)
     try {
-      const res = await neoApi.chat(message, { sessionId: sessionIdRef.current, userId: user?.id })
+      const res = await neoApi.chat(message, {
+        sessionId: sessionIdRef.current,
+        userId: user?.id,
+        context: gatherContext(),
+      })
       sessionIdRef.current = res.sessionId
       setTurns((t) => [...t, { role: 'neo', text: res.reply }])
       speak(res.reply)
