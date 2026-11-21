@@ -14,6 +14,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Stat } from '@/components/ui/Stat'
 import { TrendBars } from '@/components/ui/TrendBars'
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
+import { CheckInForm } from '@/components/wellbeing/CheckInForm'
 import { cn } from '@/lib/cn'
 
 function fmt(sec: number): string {
@@ -60,6 +61,7 @@ export function LiveSession() {
   const [summary, setSummary] = useState<SessionRecord | null>(null)
   const [history, setHistory] = useState<number[]>([])
   const [deviceMsg, setDeviceMsg] = useState<string | null>(null)
+  const [preCheckedIn, setPreCheckedIn] = useState(false)
 
   const samplesRef = useRef<Measurement[]>([])
   const intervalRef = useRef<number | null>(null)
@@ -199,6 +201,32 @@ export function LiveSession() {
         )}
       </div>
 
+      {/* Pre-session well-being check-in (optional, non-blocking) */}
+      {!running && !summary && !preCheckedIn && (
+        <Panel className="mt-6 p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal">
+                Before you start
+              </p>
+              <h2 className="mt-1 font-display text-lg font-semibold text-ink">
+                Quick well-being check-in
+              </h2>
+            </div>
+          </div>
+          <p className="mt-1 text-[13px] text-ink-soft">
+            Optional — a quick note on how you&apos;re feeling helps NEO support your session.
+          </p>
+          <div className="mt-5">
+            <CheckInForm
+              userId={uid}
+              phase="PRE"
+              onSkip={() => setPreCheckedIn(true)}
+            />
+          </div>
+        </Panel>
+      )}
+
       {summary ? (
         <Panel className="mt-6 p-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-positive">
@@ -210,9 +238,26 @@ export function LiveSession() {
             <Stat label="Avg Attention" value={`${summary.avgAttention}%`} accent="green" />
             <Stat label="Confidence" value={summary.avgConfidence.toFixed(2)} accent="cyan" />
           </div>
+          {/* Post-session well-being check-in */}
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal">
+              How was that session?
+            </p>
+            <h3 className="mt-1 font-display text-lg font-semibold text-ink">Post-session check-in</h3>
+            <div className="mt-5">
+              <CheckInForm userId={uid} phase="POST" sessionId={summary.id} />
+            </div>
+          </div>
+
           <div className="mt-8 flex gap-3">
             <Button onClick={() => navigate('/app/dashboard')}>Back to dashboard</Button>
-            <Button variant="secondary" onClick={() => setSummary(null)}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setSummary(null)
+                setPreCheckedIn(false)
+              }}
+            >
               New session
             </Button>
           </div>

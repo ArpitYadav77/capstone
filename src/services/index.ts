@@ -9,4 +9,15 @@ export { recommendationService } from './recommendationService'
 export type { RecoveryStats } from './recommendationService'
 export { notificationService } from './notificationService'
 export { settingsService } from './settingsService'
+export {
+  wellbeingService,
+  MOODS,
+  STRESS_LABELS,
+  moodLabel,
+  validatePreCheckIn,
+  validatePostCheckIn,
+  moodDistribution,
+  averageStress,
+  stressDeltas,
+} from './wellbeingService'
 export * from './types'

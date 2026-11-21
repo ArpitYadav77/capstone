@@ -1,9 +1,9 @@
 import { useMemo, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Radio } from 'lucide-react'
+import { ArrowRight, HeartPulse, Radio } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
-import { analyticsService, sessionService } from '@/services'
+import { analyticsService, sessionService, wellbeingService, moodLabel, STRESS_LABELS } from '@/services'
 import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { Stat } from '@/components/ui/Stat'
@@ -39,7 +39,9 @@ export function Dashboard() {
 
   const week = useMemo(() => analyticsService.get7Day(uid), [uid])
   const sessions = useMemo(() => sessionService.listSessions(uid), [uid])
+  const checkins = useMemo(() => wellbeingService.list(uid), [uid])
   const latest = sessions[0]
+  const latestCheckIn = checkins[0]
 
   const currentLoad = latest?.avgLoad ?? week.avgLoad
   const currentAttention = latest?.avgAttention ?? week.avgAttention
@@ -142,6 +144,49 @@ export function Dashboard() {
           </button>
           </Panel>
         </Tile>
+      </motion.div>
+
+      {/* Well-being check-ins */}
+      <motion.div variants={fadeUp} className="mt-4">
+        <Panel interactive className="p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/10 text-teal">
+                <HeartPulse className="h-[18px] w-[18px]" strokeWidth={1.7} />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                  Well-being
+                </p>
+                <h2 className="font-display text-lg font-semibold text-ink">How you&apos;ve been feeling</h2>
+              </div>
+            </div>
+            <Button size="sm" variant="secondary" onClick={() => navigate('/app/session')}>
+              New check-in
+            </Button>
+          </div>
+
+          {latestCheckIn ? (
+            <div className="mt-5 space-y-2.5">
+              {checkins.slice(0, 4).map((c) => (
+                <div key={c.id} className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-ink-soft">
+                    {new Date(c.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                      {c.phase === 'PRE' ? 'before' : 'after'}
+                    </span>
+                  </span>
+                  <span className="text-ink">{moodLabel(c.mood)}</span>
+                  <span className="text-ink-muted">stress {STRESS_LABELS[c.stress].toLowerCase()}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="mt-4 text-sm text-ink-muted">
+              No check-ins yet. Add one before your next study session to track how you feel.
+            </p>
+          )}
+        </Panel>
       </motion.div>
     </motion.div>
   )

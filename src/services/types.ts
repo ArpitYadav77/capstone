@@ -86,3 +86,53 @@ export interface Settings {
     localProcessingOnly: boolean
   }
 }
+
+// ── Student well-being check-ins (Module 1) ──
+
+/** Self-reported mood options. */
+export type Mood = 'HAPPY' | 'NEUTRAL' | 'ANXIOUS' | 'OVERWHELMED' | 'TIRED'
+
+/** 1 (very low) … 5 (very high) self-reported scale. */
+export type Scale5 = 1 | 2 | 3 | 4 | 5
+
+/** When the check-in was taken relative to a study session. */
+export type CheckInPhase = 'PRE' | 'POST'
+
+/**
+ * A single self-reported well-being check-in. All values are user-submitted —
+ * never inferred from the camera. `tiredness`/`satisfaction` apply to POST only.
+ */
+export interface CheckIn {
+  id: string
+  userId: string
+  createdAt: number
+  phase: CheckInPhase
+  mood: Mood
+  stress: Scale5
+  tiredness?: Scale5
+  satisfaction?: Scale5
+  // Optional session context (PRE).
+  subject?: string
+  exam?: string
+  objective?: string
+  /** Links a POST check-in to the saved session, when available. */
+  sessionId?: string
+}
+
+/** Input for a pre-session check-in (context fields optional). */
+export interface PreCheckInInput {
+  mood: Mood
+  stress: Scale5
+  subject?: string
+  exam?: string
+  objective?: string
+}
+
+/** Input for a post-session check-in. */
+export interface PostCheckInInput {
+  mood: Mood
+  stress: Scale5
+  tiredness: Scale5
+  satisfaction: Scale5
+  sessionId?: string
+}

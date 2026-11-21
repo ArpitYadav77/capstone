@@ -29,6 +29,8 @@ export type ScopedName =
   | 'notifications'
   | 'settings'
   | 'currentSession'
+  | 'checkins'
+  | 'exams'
 
 function hasStorage(): boolean {
   try {
