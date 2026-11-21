@@ -131,12 +131,14 @@ export function LiveSession() {
 
   const sendBreak = async () => {
     try {
-      await neoApi.command('BREAK')
-      setDeviceMsg('Sent BREAK to NEO device.')
+      const res = await neoApi.command('BREAK')
+      setDeviceMsg(
+        res.forwarded ? 'Sent BREAK to NEO device.' : res.message ?? 'NEO device not reachable.',
+      )
     } catch (err) {
       setDeviceMsg((err as Error).message)
     }
-    window.setTimeout(() => setDeviceMsg(null), 3000)
+    window.setTimeout(() => setDeviceMsg(null), 4000)
   }
 
   const m = cv.metrics

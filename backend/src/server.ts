@@ -8,6 +8,7 @@ import cors from 'cors'
 import { connectDB } from './db.js'
 import { chatRouter } from './routes/chat.js'
 import { sessionsRouter } from './routes/sessions.js'
+import { neoRouter } from './routes/neo.js'
 
 const app = express()
 const PORT = Number(process.env.PORT ?? 5000)
@@ -18,6 +19,7 @@ app.use(express.json())
 app.get('/health', (_req, res) => res.json({ ok: true }))
 app.use('/api/chat', chatRouter)
 app.use('/api/sessions', sessionsRouter)
+app.use('/api/neo', neoRouter)
 
 async function main(): Promise<void> {
   // First make the MongoDB connection work (fail fast if it doesn't).

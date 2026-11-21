@@ -33,6 +33,13 @@ export interface ChatOptions {
   context?: string
 }
 
+export interface CommandResponse {
+  ok: boolean
+  /** True when the command actually reached the ESP32 device. */
+  forwarded?: boolean
+  message?: string
+}
+
 export const neoApi = {
   base: BASE,
 
@@ -46,9 +53,9 @@ export const neoApi = {
     })
   },
 
-  // --- Device/monitoring helpers (ESP32 not implemented yet; degrade gracefully) ---
-  command(command: NeoCommand, message?: string) {
-    return post('/api/neo/command', { command, message })
+  // --- Device/monitoring helpers (ESP32 speaker node; degrade gracefully) ---
+  command(command: NeoCommand, message?: string): Promise<CommandResponse> {
+    return post<CommandResponse>('/api/neo/command', { command, message })
   },
   startMonitoring() {
     return post('/api/neo/monitoring/start', {})
