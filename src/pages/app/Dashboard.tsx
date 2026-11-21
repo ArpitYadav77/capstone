@@ -1,15 +1,25 @@
 import { useMemo, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, HeartPulse, Radio } from 'lucide-react'
+import { ArrowRight, CalendarClock, HeartPulse, Radio } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
-import { analyticsService, sessionService, wellbeingService, moodLabel, STRESS_LABELS } from '@/services'
+import {
+  analyticsService,
+  sessionService,
+  wellbeingService,
+  moodLabel,
+  STRESS_LABELS,
+  examPlannerService,
+  daysUntil,
+  prepProgress,
+} from '@/services'
 import { Panel } from '@/components/ui/Panel'
 import { Button } from '@/components/ui/Button'
 import { Stat } from '@/components/ui/Stat'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { AreaLineChart } from '@/components/charts/AreaLineChart'
 import { fadeUp, staggerContainer } from '@/lib/motion'
+import { cn } from '@/lib/cn'
 
 /** Grid item wrapper: staggered fade-up entrance (hover handled by the cards). */
 function Tile({ children, className }: { children: ReactNode; className?: string }) {
@@ -40,6 +50,10 @@ export function Dashboard() {
   const week = useMemo(() => analyticsService.get7Day(uid), [uid])
   const sessions = useMemo(() => sessionService.listSessions(uid), [uid])
   const checkins = useMemo(() => wellbeingService.list(uid), [uid])
+  const upcomingExams = useMemo(
+    () => examPlannerService.list(uid).filter((e) => daysUntil(e.date) >= 0).slice(0, 3),
+    [uid],
+  )
   const latest = sessions[0]
   const latestCheckIn = checkins[0]
 
@@ -185,6 +199,57 @@ export function Dashboard() {
             <p className="mt-4 text-sm text-ink-muted">
               No check-ins yet. Add one before your next study session to track how you feel.
             </p>
+          )}
+        </Panel>
+      </motion.div>
+
+      {/* Upcoming exams */}
+      <motion.div variants={fadeUp} className="mt-4">
+        <Panel interactive className="p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/10 text-teal">
+                <CalendarClock className="h-[18px] w-[18px]" strokeWidth={1.7} />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">Exams</p>
+                <h2 className="font-display text-lg font-semibold text-ink">Upcoming exams</h2>
+              </div>
+            </div>
+            <button
+              onClick={() => navigate('/app/exam-planner')}
+              className="inline-flex items-center gap-1.5 text-sm text-teal hover:text-[#0f9aab]"
+            >
+              Open planner <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {upcomingExams.length === 0 ? (
+            <p className="mt-4 text-sm text-ink-muted">
+              No upcoming exams. Add one in the planner to get a daily study plan.
+            </p>
+          ) : (
+            <div className="mt-5 space-y-3">
+              {upcomingExams.map((e) => {
+                const d = daysUntil(e.date)
+                return (
+                  <div key={e.id} className="flex items-center justify-between gap-3 text-sm">
+                    <span className="font-medium text-ink">{e.subject}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="text-ink-muted">{prepProgress(e)}% ready</span>
+                      <span
+                        className={cn(
+                          'rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em]',
+                          d <= 3 ? 'bg-warm/10 text-warm' : 'bg-teal/10 text-teal',
+                        )}
+                      >
+                        {d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `${d}d`}
+                      </span>
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
           )}
         </Panel>
       </motion.div>

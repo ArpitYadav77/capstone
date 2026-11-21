@@ -20,4 +20,14 @@ export {
   averageStress,
   stressDeltas,
 } from './wellbeingService'
+export {
+  examPlannerService,
+  daysUntil,
+  isOverdue,
+  prepProgress,
+  overview as plannerOverview,
+  buildSchedule,
+  validateExam,
+} from './examPlannerService'
+export type { PlannerOverview, ScheduleDay, ScheduleItem } from './examPlannerService'
 export * from './types'

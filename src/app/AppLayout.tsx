@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   LayoutDashboard,
   Radio,
+  CalendarClock,
   MessageSquareText,
   BarChart3,
   HeartPulse,
@@ -21,6 +22,7 @@ import { cn } from '@/lib/cn'
 const NAV = [
   { to: '/app/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/app/session', label: 'Live Session', icon: Radio },
+  { to: '/app/exam-planner', label: 'Exam Planner', icon: CalendarClock },
   { to: '/app/assistant', label: 'Assistant', icon: MessageSquareText },
   { to: '/app/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/app/recovery', label: 'Recovery', icon: HeartPulse },

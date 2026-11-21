@@ -136,3 +136,30 @@ export interface PostCheckInInput {
   satisfaction: Scale5
   sessionId?: string
 }
+
+// ── Exam preparation planner (Module 2) ──
+
+export interface ExamTopic {
+  id: string
+  name: string
+  done: boolean
+}
+
+/** A student-entered examination with its syllabus topics. */
+export interface Exam {
+  id: string
+  userId: string
+  subject: string
+  date: string // YYYY-MM-DD (exam day)
+  topics: ExamTopic[]
+  dailyTargetMin?: number
+  createdAt: number
+}
+
+/** Fields accepted when creating/updating an exam. */
+export interface ExamInput {
+  subject: string
+  date: string
+  dailyTargetMin?: number
+  topics?: string[]
+}
