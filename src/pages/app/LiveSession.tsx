@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Play, Square, ShieldCheck, Camera, Cpu, Send, CameraOff, Loader2 } from 'lucide-react'
+import { Play, Square, ShieldCheck, Camera, Cpu, Send, CameraOff, Loader2, Coffee, X } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import { recommendationService, sessionService, settingsService } from '@/services'
 import type { Measurement, Recommendation, SessionRecord } from '@/services'
@@ -15,6 +15,8 @@ import { Stat } from '@/components/ui/Stat'
 import { TrendBars } from '@/components/ui/TrendBars'
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber'
 import { CheckInForm } from '@/components/wellbeing/CheckInForm'
+import { wellbeingService } from '@/services'
+import { useBreakRecommendation } from '@/hooks/useBreakRecommendation'
 import { cn } from '@/lib/cn'
 
 function fmt(sec: number): string {
@@ -39,6 +41,13 @@ const STATUS_COLOR: Record<NeoMetrics['status'], string> = {
   FOCUSED: 'text-positive',
   DISTRACTED: 'text-teal',
   FATIGUED: 'text-warm',
+}
+
+/** Break-recommendation severity → card tint + accent text. */
+const BREAK_TONE: Record<'suggest' | 'break' | 'end', { panel: string; text: string }> = {
+  suggest: { panel: 'border-teal/30 bg-teal/[0.05]', text: 'text-teal' },
+  break: { panel: 'border-warm/40 bg-warm/[0.07]', text: 'text-warm' },
+  end: { panel: 'border-danger/40 bg-danger/[0.06]', text: 'text-danger' },
 }
 
 function pickRecommendation(status: NeoMetrics['status']): Recommendation {
@@ -133,6 +142,17 @@ export function LiveSession() {
   const m = cv.metrics
   const recommendation = m && m.status !== 'FOCUSED' ? pickRecommendation(m.status) : null
 
+  // Module 3 — explainable break engine (uses smoothed CV metrics + self-report).
+  const perceivedStress = wellbeingService.latest(uid, 'PRE')?.stress
+  const { recommendation: breakRec, dismiss: dismissBreak } = useBreakRecommendation({
+    userId: uid,
+    running,
+    cameraActive: mode === 'LIVE' && cv.status === 'running',
+    elapsedSec: elapsed,
+    metrics: cv.metrics,
+    perceivedStress,
+  })
+
   const cameraLabel: Record<typeof cv.status, string> = {
     idle: 'Camera idle',
     requesting: 'Requesting camera…',
@@ -200,6 +220,45 @@ export function LiveSession() {
           </span>
         )}
       </div>
+
+      {/* Module 3 — explainable break recommendation */}
+      {running && breakRec && (
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className={cn('mt-4 rounded-card border p-5', BREAK_TONE[breakRec.severity].panel)}
+        >
+          <div className="flex items-start gap-3">
+            <span className={cn('mt-0.5 shrink-0', BREAK_TONE[breakRec.severity].text)}>
+              <Coffee className="h-5 w-5" strokeWidth={1.7} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className={cn('font-mono text-[10px] uppercase tracking-[0.16em]', BREAK_TONE[breakRec.severity].text)}>
+                {breakRec.severity === 'end' ? 'Consider ending' : breakRec.severity === 'break' ? 'Break recommended' : 'Suggestion'}
+              </p>
+              <h3 className="mt-1 font-display text-lg font-semibold text-ink">{breakRec.title}</h3>
+              <p className="mt-1 text-[14px] leading-relaxed text-ink-soft">
+                {breakRec.reason} {breakRec.action}
+              </p>
+              <p className="mt-1.5 text-[11px] text-ink-muted">
+                A behavioural estimate from your session signals — not a medical assessment.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                {breakRec.sendBreakToDevice && (
+                  <Button size="sm" onClick={sendBreak} leftIcon={<Send className="h-4 w-4" />}>
+                    Send BREAK to NEO
+                  </Button>
+                )}
+                <Button size="sm" variant="secondary" onClick={dismissBreak} leftIcon={<X className="h-4 w-4" />}>
+                  Dismiss
+                </Button>
+                {deviceMsg && <span className="text-[13px] text-ink-soft">{deviceMsg}</span>}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      )}
 
       {/* Pre-session well-being check-in (optional, non-blocking) */}
       {!running && !summary && !preCheckedIn && (

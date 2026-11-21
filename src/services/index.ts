@@ -30,4 +30,12 @@ export {
   validateExam,
 } from './examPlannerService'
 export type { PlannerOverview, ScheduleDay, ScheduleItem } from './examPlannerService'
+export { evaluateBreak, DEFAULT_BREAK_CONFIG } from './breakEngine'
+export type {
+  BreakRecommendation,
+  BreakType,
+  BreakSeverity,
+  BreakConfig,
+  EngineSample,
+} from './breakEngine'
 export * from './types'
