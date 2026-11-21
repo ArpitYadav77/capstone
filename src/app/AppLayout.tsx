@@ -8,6 +8,7 @@ import {
   MessageSquareText,
   BarChart3,
   HeartPulse,
+  ShieldCheck,
   User,
   Settings as SettingsIcon,
   Bell,
@@ -26,6 +27,7 @@ const NAV = [
   { to: '/app/assistant', label: 'Assistant', icon: MessageSquareText },
   { to: '/app/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/app/recovery', label: 'Recovery', icon: HeartPulse },
+  { to: '/app/safety', label: 'Student Safety', icon: ShieldCheck },
   { to: '/app/profile', label: 'Profile', icon: User },
   { to: '/app/settings', label: 'Settings', icon: SettingsIcon },
 ]

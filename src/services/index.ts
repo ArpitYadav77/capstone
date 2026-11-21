@@ -34,6 +34,15 @@ export {
 export type { PlannerOverview, ScheduleDay, ScheduleItem } from './examPlannerService'
 export { buildAssistantContext } from './assistantContext'
 export type { AssistantContextInput } from './assistantContext'
+export {
+  safetyService,
+  validateContact,
+  validateResource,
+  telHref,
+  smsHref,
+  mailtoHref,
+  buildSosMessage,
+} from './safetyService'
 export { evaluateBreak, DEFAULT_BREAK_CONFIG } from './breakEngine'
 export type {
   BreakRecommendation,

@@ -10,6 +10,7 @@ import { ExamPlanner } from '@/pages/app/ExamPlanner'
 import { Assistant } from '@/pages/app/Assistant'
 import { Analytics } from '@/pages/app/Analytics'
 import { Recovery } from '@/pages/app/Recovery'
+import { StudentSafety } from '@/pages/app/StudentSafety'
 import { Profile } from '@/pages/app/Profile'
 import { Settings } from '@/pages/app/Settings'
 
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="assistant" element={<Assistant />} />
             <Route path="analytics" element={<Analytics />} />
             <Route path="recovery" element={<Recovery />} />
+            <Route path="safety" element={<StudentSafety />} />
             <Route path="profile" element={<Profile />} />
             <Route path="settings" element={<Settings />} />
           </Route>

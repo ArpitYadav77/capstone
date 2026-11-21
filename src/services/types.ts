@@ -163,3 +163,52 @@ export interface ExamInput {
   dailyTargetMin?: number
   topics?: string[]
 }
+
+// ── Student safety & campus resources (Modules 7 & 8) — voluntary, local-only ──
+
+export interface TrustedContact {
+  id: string
+  name: string
+  relationship?: string
+  phone?: string
+  email?: string
+}
+
+export type ResourceCategory = 'Counselling' | 'Wellness' | 'Emergency' | 'Other'
+
+/** A campus/support resource the student has entered and verified themselves. */
+export interface CampusResource {
+  id: string
+  name: string
+  category: ResourceCategory
+  phone?: string
+  url?: string
+  notes?: string
+}
+
+/**
+ * Voluntary safety configuration. Stored only on this device. Nothing here is
+ * ever sent anywhere automatically, and nothing infers risk from behaviour.
+ */
+export interface SafetyConfig {
+  enabled: boolean
+  consentAt?: number
+  contacts: TrustedContact[]
+  resources: CampusResource[]
+  lastOkAt?: number
+}
+
+export interface TrustedContactInput {
+  name: string
+  relationship?: string
+  phone?: string
+  email?: string
+}
+
+export interface CampusResourceInput {
+  name: string
+  category: ResourceCategory
+  phone?: string
+  url?: string
+  notes?: string
+}
