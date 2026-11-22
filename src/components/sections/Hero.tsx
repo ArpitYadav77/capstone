@@ -40,7 +40,7 @@ export function Hero() {
           className="font-mono text-[11px] uppercase tracking-[0.24em] text-ink-soft"
         >
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-teal align-middle" />
-          Your desk, now a little smarter
+          Student wellbeing, made simple
         </motion.p>
 
         <motion.h1
@@ -54,8 +54,8 @@ export function Hero() {
           variants={item}
           className="mx-auto mt-7 max-w-2xl text-lg text-ink-soft sm:text-xl"
         >
-          Your intelligent companion for a{' '}
-          <HighlightUnderline color="#C6E85A">better</HighlightUnderline> workday.
+          A calm companion that helps you understand how you&apos;re doing and look after your{' '}
+          <HighlightUnderline color="#C6E85A">mind</HighlightUnderline> through term.
         </motion.p>
 
         <motion.div variants={item} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">

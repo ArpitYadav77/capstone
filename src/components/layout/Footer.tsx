@@ -1,8 +1,8 @@
 import { Logo } from './Logo'
 
 const COLUMNS: { heading: string; links: string[] }[] = [
-  { heading: 'Product', links: ['Cognitive Check', 'Dashboard', 'Analytics', 'Recovery'] },
-  { heading: 'Technology', links: ['Eye Gaze', 'Facial Dynamics', 'Cognitive Load', 'On-device CV'] },
+  { heading: 'Product', links: ['Check-in', 'Mood', 'Exam planner', 'Analytics'] },
+  { heading: 'Support', links: ['Resources', 'Trusted contacts', 'Recovery', 'Assistant'] },
   { heading: 'Company', links: ['About', 'Privacy', 'Responsible Use', 'Contact'] },
 ]
 
@@ -14,8 +14,8 @@ export function Footer() {
           <div className="max-w-xs">
             <Logo theme="light" />
             <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-              A privacy-conscious cognitive-wellness platform. DeskRobo turns behavioral signals
-              into an understandable estimate of cognitive load.
+              A private student wellbeing companion. NEO helps you check in on how you&apos;re doing,
+              track your mood, and find support — right through exam season.
             </p>
           </div>
 

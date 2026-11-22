@@ -21,18 +21,18 @@ export function CTA() {
       <div className="container-x relative flex flex-col items-center text-center">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-teal">
-            Begin with a single session
+            A few minutes for yourself
           </p>
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tightest text-ink text-balance sm:text-5xl lg:text-6xl">
-            Work <HighlightUnderline color="#C6E85A">smarter</HighlightUnderline>, not harder.
+            Look after your <HighlightUnderline color="#C6E85A">mind</HighlightUnderline>, not just your grades.
           </h2>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
-            Run a short, private cognitive check right in your browser. See your estimated cognitive
-            load, then decide what your focus needs next.
+            Start a short, private check-in right in your browser. Notice how you&apos;re doing, then let
+            NEO suggest a small, supportive next step.
           </p>
         </Reveal>
         <Reveal delay={0.18}>
@@ -43,7 +43,7 @@ export function CTA() {
               onClick={() => navigate('/app/session')}
               rightIcon={<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
             >
-              Start Cognitive Check
+              Start a check-in
             </Button>
             <Button
               variant="light"

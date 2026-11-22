@@ -69,18 +69,18 @@ export function Dashboard() {
     >
       <motion.div variants={fadeUp} className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Eyebrow>Dashboard</Eyebrow>
+          <Eyebrow>Wellbeing</Eyebrow>
           <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink">
-            Your cognitive state
+            How you&apos;re doing
           </h1>
           {week.isDemo && (
             <p className="mt-2 text-sm text-ink-soft">
-              Showing sample data — run a session to see your own.
+              Showing sample data — start a check-in to see your own.
             </p>
           )}
         </div>
         <Button onClick={() => navigate('/app/session')} leftIcon={<Radio className="h-4 w-4" />}>
-          Start Cognitive Check
+          Start a check-in
         </Button>
       </motion.div>
 

@@ -62,7 +62,7 @@ export function Navbar() {
             onClick={() => navigate('/app/session')}
             rightIcon={<ArrowRight className="h-4 w-4" />}
           >
-            Start Cognitive Check
+            Start a check-in
           </Button>
         </div>
 
@@ -107,7 +107,7 @@ export function Navbar() {
                   }}
                   rightIcon={<ArrowRight className="h-4 w-4" />}
                 >
-                  Start Cognitive Check
+                  Start a check-in
                 </Button>
                 <button
                   onClick={() => {

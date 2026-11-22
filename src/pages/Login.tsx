@@ -44,7 +44,7 @@ export function Login() {
             <Eyebrow>Sign in</Eyebrow>
             <h1 className="mt-4 font-display text-2xl font-semibold text-ink">Welcome back</h1>
             <p className="mt-2 text-sm text-ink-soft">
-              Continue to your private cognitive-wellness workspace.
+              Continue to your private student wellbeing space.
             </p>
 
             <form onSubmit={onSubmit} className="mt-7 space-y-4">

@@ -160,6 +160,9 @@ export function AppLayout() {
 
   return (
     <div className="relative z-10 min-h-screen bg-ivory lg:grid lg:grid-cols-[260px_1fr]">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       {/* Sidebar (desktop) — warm neutral, premium light */}
       <aside className="hidden border-r border-line bg-sand lg:flex lg:flex-col">
         <div className="px-6 py-6">
@@ -205,7 +208,7 @@ export function AppLayout() {
           {navItems}
         </nav>
 
-        <main className="flex-1 px-5 py-8 sm:px-8 sm:py-10">
+        <main id="main" className="flex-1 px-5 py-8 sm:px-8 sm:py-10">
           <Outlet />
         </main>
       </div>

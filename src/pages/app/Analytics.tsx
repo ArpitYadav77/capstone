@@ -195,7 +195,7 @@ export function Analytics() {
               </div>
             </div>
             <Button onClick={() => navigate('/app/session')} leftIcon={<Radio className="h-4 w-4" />}>
-              Start Cognitive Check
+              Start a check-in
             </Button>
           </Panel>
         </motion.div>
