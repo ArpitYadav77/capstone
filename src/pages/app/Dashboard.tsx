@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, CalendarClock, HeartPulse, Radio } from 'lucide-react'
+import { ArrowRight, CalendarClock, HeartHandshake, HeartPulse, LifeBuoy, Radio } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import {
   analyticsService,
@@ -252,6 +252,44 @@ export function Dashboard() {
             </div>
           )}
         </Panel>
+      </motion.div>
+
+      {/* Reflect & support */}
+      <motion.div variants={staggerContainer} className="mt-4 grid gap-4 sm:grid-cols-2">
+        <Tile>
+          <button
+            onClick={() => navigate('/app/wellbeing-check')}
+            className="interactive-card group block h-full w-full rounded-card border border-line bg-card p-6 text-left shadow-card"
+          >
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal/10 text-teal">
+              <HeartHandshake className="h-[18px] w-[18px]" strokeWidth={1.7} />
+            </span>
+            <h2 className="mt-4 font-display text-lg font-semibold text-ink">Wellbeing check</h2>
+            <p className="mt-1 text-sm text-ink-soft">
+              A six-question reflection on how you&apos;ve been — private, and never a diagnosis.
+            </p>
+            <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-teal">
+              Take a moment <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            </span>
+          </button>
+        </Tile>
+        <Tile>
+          <button
+            onClick={() => navigate('/app/safety')}
+            className="interactive-card group block h-full w-full rounded-card border border-line bg-card p-6 text-left shadow-card"
+          >
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-positive/10 text-positive">
+              <LifeBuoy className="h-[18px] w-[18px]" strokeWidth={1.7} />
+            </span>
+            <h2 className="mt-4 font-display text-lg font-semibold text-ink">Support &amp; resources</h2>
+            <p className="mt-1 text-sm text-ink-soft">
+              Trusted contacts, campus services, and recovery activities — there when you need them.
+            </p>
+            <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-teal">
+              Find support <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            </span>
+          </button>
+        </Tile>
       </motion.div>
     </motion.div>
   )

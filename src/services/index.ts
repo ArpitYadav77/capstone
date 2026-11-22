@@ -45,6 +45,16 @@ export {
 } from './safetyService'
 export { moodService, MOOD_SCORE, moodScore, dailyMoodSeries, moodStreak } from './moodService'
 export type { DailyMood } from './moodService'
+export {
+  wellbeingCheckService,
+  CHECK_QUESTIONS,
+  CHECK_SCALE,
+  MAX_SCORE,
+  scoreCheck,
+  allAnswered,
+  bandFor,
+} from './wellbeingCheckService'
+export type { CheckQuestion, Band } from './wellbeingCheckService'
 export { evaluateBreak, DEFAULT_BREAK_CONFIG } from './breakEngine'
 export type {
   BreakRecommendation,

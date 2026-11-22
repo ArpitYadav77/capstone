@@ -6,6 +6,7 @@ import { ProtectedRoute } from '@/auth/ProtectedRoute'
 import { AppLayout } from '@/app/AppLayout'
 import { Dashboard } from '@/pages/app/Dashboard'
 import { Mood } from '@/pages/app/Mood'
+import { WellbeingCheck } from '@/pages/app/WellbeingCheck'
 import { LiveSession } from '@/pages/app/LiveSession'
 import { ExamPlanner } from '@/pages/app/ExamPlanner'
 import { Assistant } from '@/pages/app/Assistant'
@@ -30,6 +31,7 @@ export default function App() {
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="mood" element={<Mood />} />
+            <Route path="wellbeing-check" element={<WellbeingCheck />} />
             <Route path="session" element={<LiveSession />} />
             <Route path="exam-planner" element={<ExamPlanner />} />
             <Route path="assistant" element={<Assistant />} />

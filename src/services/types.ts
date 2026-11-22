@@ -148,6 +148,19 @@ export interface MoodEntry {
   note?: string
 }
 
+/**
+ * A saved wellbeing self-reflection result. This is NOT a clinical assessment
+ * or diagnosis — just a gentle, self-reported snapshot the student can revisit.
+ */
+export interface WellbeingCheck {
+  id: string
+  userId: string
+  createdAt: number
+  score: number
+  maxScore: number
+  bandKey: 'ok' | 'strain' | 'tough'
+}
+
 // ── Exam preparation planner (Module 2) ──
 
 export interface ExamTopic {
