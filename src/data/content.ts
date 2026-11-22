@@ -73,9 +73,7 @@ export interface NavLink {
   href: string
 }
 
-export const NAV_LINKS: NavLink[] = [
-  { label: 'Technology', href: '#technology' },
-]
+export const NAV_LINKS: NavLink[] = []
 
 /** The end-to-end pipeline shown in the "How it works" sequence. */
 export interface FlowStage {
