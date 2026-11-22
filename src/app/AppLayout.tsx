@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   LayoutDashboard,
+  SmilePlus,
   Radio,
   CalendarClock,
   MessageSquareText,
@@ -22,6 +23,7 @@ import { cn } from '@/lib/cn'
 
 const NAV = [
   { to: '/app/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/app/mood', label: 'Mood', icon: SmilePlus },
   { to: '/app/session', label: 'Live Session', icon: Radio },
   { to: '/app/exam-planner', label: 'Exam Planner', icon: CalendarClock },
   { to: '/app/assistant', label: 'Assistant', icon: MessageSquareText },

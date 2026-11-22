@@ -43,6 +43,8 @@ export {
   mailtoHref,
   buildSosMessage,
 } from './safetyService'
+export { moodService, MOOD_SCORE, moodScore, dailyMoodSeries, moodStreak } from './moodService'
+export type { DailyMood } from './moodService'
 export { evaluateBreak, DEFAULT_BREAK_CONFIG } from './breakEngine'
 export type {
   BreakRecommendation,

@@ -137,6 +137,17 @@ export interface PostCheckInInput {
   sessionId?: string
 }
 
+// ── Daily mood tracker ──
+
+/** A standalone daily mood log entry, independent of study sessions. */
+export interface MoodEntry {
+  id: string
+  userId: string
+  createdAt: number
+  mood: Mood
+  note?: string
+}
+
 // ── Exam preparation planner (Module 2) ──
 
 export interface ExamTopic {

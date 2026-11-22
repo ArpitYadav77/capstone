@@ -32,6 +32,8 @@ export type ScopedName =
   | 'checkins'
   | 'exams'
   | 'safety'
+  | 'moods'
+  | 'wellbeingChecks'
 
 function hasStorage(): boolean {
   try {
