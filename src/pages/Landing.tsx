@@ -5,7 +5,7 @@ import { PromoVideo } from '@/components/landing/PromoVideo'
 
 export function Landing() {
   return (
-    <div className="relative min-h-screen bg-ivory text-ink">
+    <div className="relative min-h-screen bg-[#070b14] text-white">
       <Navbar />
       <main>
         <Hero />

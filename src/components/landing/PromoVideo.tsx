@@ -18,9 +18,9 @@ export function PromoVideo() {
         playsInline
         preload="metadata"
       />
-      {/* Soft blends into the light sections above and below. */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-sand to-transparent sm:h-28" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ivory to-transparent sm:h-28" />
+      {/* Soft dark vignette blending the video edges into the dark page. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#070b14] to-transparent sm:h-28" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#070b14] to-transparent sm:h-28" />
     </section>
   )
 }

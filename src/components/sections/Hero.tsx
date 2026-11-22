@@ -76,7 +76,7 @@ export function Hero() {
           }}
         />
         {/* Fade into the light sections below. */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ivory" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#070b14]" />
       </div>
 
       <motion.div
