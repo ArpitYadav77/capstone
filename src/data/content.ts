@@ -76,7 +76,6 @@ export interface NavLink {
 export const NAV_LINKS: NavLink[] = [
   { label: 'Product', href: '#product' },
   { label: 'Technology', href: '#technology' },
-  { label: 'Privacy', href: '#privacy' },
 ]
 
 /** The end-to-end pipeline shown in the "How it works" sequence. */
