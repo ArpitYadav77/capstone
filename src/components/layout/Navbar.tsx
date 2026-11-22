@@ -34,7 +34,8 @@ export function Navbar() {
       )}
     >
       <nav className="container-x flex h-16 items-center justify-between md:h-20">
-        <Logo theme="light" />
+        {/* Over the dark hero at the top, use the light-on-dark logo/links. */}
+        <Logo theme={scrolled ? 'light' : 'dark'} />
 
         {/* Desktop links */}
         <div className="hidden items-center gap-1 md:flex">
@@ -42,7 +43,10 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-4 py-2 text-sm text-ink-soft transition-colors hover:text-ink"
+              className={cn(
+                'rounded-full px-4 py-2 text-sm transition-colors',
+                scrolled ? 'text-ink-soft hover:text-ink' : 'text-white/75 hover:text-white',
+              )}
             >
               {link.label}
             </a>
@@ -52,12 +56,15 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <button
             onClick={() => navigate('/login')}
-            className="text-sm text-ink-soft transition-colors hover:text-ink"
+            className={cn(
+              'text-sm transition-colors',
+              scrolled ? 'text-ink-soft hover:text-ink' : 'text-white/75 hover:text-white',
+            )}
           >
             Sign in
           </button>
           <Button
-            variant="ink"
+            variant={scrolled ? 'ink' : 'light'}
             size="sm"
             onClick={() => navigate('/app/session')}
             rightIcon={<ArrowRight className="h-4 w-4" />}
@@ -68,7 +75,10 @@ export function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="grid h-10 w-10 place-items-center rounded-lg border border-ink/10 text-ink md:hidden"
+          className={cn(
+            'grid h-10 w-10 place-items-center rounded-lg border md:hidden',
+            scrolled ? 'border-ink/10 text-ink' : 'border-white/25 text-white',
+          )}
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
