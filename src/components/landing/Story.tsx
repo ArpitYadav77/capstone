@@ -15,22 +15,6 @@ interface Beat {
 const STORY: Beat[] = [
   {
     n: '01',
-    title: 'NEO sees.',
-    body:
-      'Your camera stays on your device while NEO observes simple visual signals such as gaze and eye behavior. No raw video ever leaves your desk.',
-    img: '/images/neo/neo-focus.png',
-    alt: 'NEO observing gaze and focus on a warm desk',
-  },
-  {
-    n: '02',
-    title: 'NEO understands.',
-    body:
-      'Those behavioral signals become clear attention and fatigue-related indicators — a wellness estimate you can act on, never a medical diagnosis.',
-    img: '/images/neo/neo-desk.png',
-    alt: 'NEO beside a laptop translating signals into insight',
-  },
-  {
-    n: '03',
     title: (
       <>
         NEO <HighlightUnderline color="#0F9C9C">responds</HighlightUnderline>.
@@ -38,15 +22,15 @@ const STORY: Beat[] = [
     ),
     body:
       'Talk to NEO naturally and get useful, spoken feedback about your session — right when you could use a nudge to reset.',
-    img: '/images/neo/neo-voice.png',
+    img: '/images/neo/neo-companion.png',
     alt: 'Person talking naturally to NEO',
   },
   {
-    n: '04',
+    n: '02',
     title: 'NEO is there when you need it.',
     body:
       'A calm companion that sits beside your laptop and helps you notice the right moment to pause, breathe and refocus.',
-    img: '/images/neo/neo-companion.png',
+    img: '/images/neo/neo-voice.png',
     alt: 'NEO as a friendly companion sitting beside a laptop',
   },
 ]

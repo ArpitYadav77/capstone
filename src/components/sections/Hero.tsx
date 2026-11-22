@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { HighlightUnderline } from '@/components/landing/HighlightUnderline'
+import { NeoImage } from '@/components/landing/NeoImage'
 
 const container = {
   hidden: {},
@@ -73,6 +74,34 @@ export function Hero() {
           >
             See how it works
           </Button>
+        </motion.div>
+
+        {/* Hero product — two real NEO prototype shots, shown uncropped */}
+        <motion.div variants={item} className="mx-auto mt-14 max-w-5xl sm:mt-16">
+          <motion.div
+            animate={{ y: [0, -12, 0] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2"
+          >
+            <NeoImage
+              src="/images/neo/neo-focus.png"
+              alt="NEO prototype — front view with OLED eyes, speaker and 4-wheel chassis"
+              className="aspect-[5/4]"
+              rounded="rounded-[1.75rem]"
+              fit="contain"
+              hover="lift"
+              priority
+            />
+            <NeoImage
+              src="/images/neo/neo-desk.png"
+              alt="NEO prototype — rear/side hardware assembly with OLED, speaker, wiring and chassis"
+              className="aspect-[5/4]"
+              rounded="rounded-[1.75rem]"
+              fit="contain"
+              hover="lift"
+              priority
+            />
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>
