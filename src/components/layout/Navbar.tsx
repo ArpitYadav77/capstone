@@ -29,13 +29,13 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        scrolled ? 'border-b border-ink/10 bg-ivory/80 backdrop-blur-xl' : 'border-b border-transparent',
+        'fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-[#f4ecd8]/95 backdrop-blur-md transition-shadow duration-300',
+        scrolled && 'shadow-[0_10px_30px_rgba(30,30,20,0.10)]',
       )}
     >
-      <nav className="container-x flex h-16 items-center justify-between md:h-20">
-        {/* Over the dark hero at the top, use the light-on-dark logo/links. */}
-        <Logo theme={scrolled ? 'light' : 'dark'} />
+      <nav className="container-x flex h-[72px] items-center justify-between md:h-[88px]">
+        {/* Dark-on-cream wordmark. */}
+        <Logo theme="light" />
 
         {/* Desktop links */}
         <div className="hidden items-center gap-1 md:flex">
@@ -43,29 +43,23 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className={cn(
-                'rounded-full px-4 py-2 text-sm transition-colors',
-                scrolled ? 'text-ink-soft hover:text-ink' : 'text-white/75 hover:text-white',
-              )}
+              className="rounded-full px-4 py-2 text-base text-ink-soft transition-colors hover:text-ink"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           <button
             onClick={() => navigate('/login')}
-            className={cn(
-              'text-sm transition-colors',
-              scrolled ? 'text-ink-soft hover:text-ink' : 'text-white/75 hover:text-white',
-            )}
+            className="text-base font-medium text-ink-soft transition-colors hover:text-ink"
           >
             Sign in
           </button>
           <Button
-            variant={scrolled ? 'ink' : 'light'}
-            size="sm"
+            variant="ink"
+            size="md"
             onClick={() => navigate('/app/session')}
             rightIcon={<ArrowRight className="h-4 w-4" />}
           >
@@ -75,10 +69,7 @@ export function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className={cn(
-            'grid h-10 w-10 place-items-center rounded-lg border md:hidden',
-            scrolled ? 'border-ink/10 text-ink' : 'border-white/25 text-white',
-          )}
+          className="grid h-11 w-11 place-items-center rounded-lg border border-ink/15 text-ink md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -91,7 +82,7 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="border-t border-ink/10 bg-ivory/95 backdrop-blur-xl md:hidden"
+            className="border-t border-ink/10 bg-[#f4ecd8]/98 backdrop-blur-md md:hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
