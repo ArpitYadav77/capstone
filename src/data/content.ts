@@ -75,7 +75,6 @@ export interface NavLink {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Product', href: '#product' },
-  { label: 'How it works', href: '#how' },
   { label: 'Technology', href: '#technology' },
   { label: 'Privacy', href: '#privacy' },
 ]

@@ -124,7 +124,7 @@ export function Hero() {
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
           <button
-            onClick={() => document.querySelector('#how')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' })}
             className="inline-flex h-14 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] px-8 text-base font-medium text-white/90 backdrop-blur transition-colors duration-300 hover:border-white/35 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           >
             See how it works
@@ -175,7 +175,7 @@ export function Hero() {
         {/* Scroll cue */}
         <motion.button
           variants={item}
-          onClick={() => document.querySelector('#how')?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' })}
           className="mt-12 inline-flex flex-col items-center gap-1.5 text-white/50 transition-colors hover:text-white/80"
           aria-label="Scroll to learn more"
         >
