@@ -83,7 +83,7 @@ export function CognitiveDepth2D({ points, height = 300 }: Props) {
           <motion.path
             d={line}
             fill="none"
-            stroke="#38B6FF"
+            stroke="#FF6B58"
             strokeOpacity={0.28}
             strokeWidth={1.5}
             initial={reduce ? false : { pathLength: 0 }}

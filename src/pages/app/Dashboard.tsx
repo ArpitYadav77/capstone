@@ -117,9 +117,9 @@ export function Dashboard() {
               yMax={100}
               height={150}
               ariaLabel="Estimated cognitive load, last 7 days"
-              series={[{ key: 'load', color: '#38B6FF', label: 'Cognitive Load', fill: true }]}
+              series={[{ key: 'load', color: '#FF6B58', label: 'Cognitive Load', fill: true }]}
               tooltipFields={[
-                { key: 'load', label: 'Cognitive Load', color: '#38B6FF' },
+                { key: 'load', label: 'Cognitive Load', color: '#FF6B58' },
                 { key: 'attention', label: 'Attention', unit: '%', color: '#55B889' },
               ]}
             />

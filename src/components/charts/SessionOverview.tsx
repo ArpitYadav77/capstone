@@ -18,7 +18,7 @@ export function SessionOverview({ totalSessions, focusMinutes }: Props) {
       <RadialGauge
         value={totalSessions}
         max={Math.max(10, totalSessions)}
-        color="#38B6FF"
+        color="#FF6B58"
         display={String(totalSessions)}
         label="Sessions"
       />

@@ -42,7 +42,7 @@ export function formatDayLong(date: string): string {
 
 /** Semantic cognitive-state palette (matches the theme tokens). */
 export const STATE_COLORS = {
-  focused: '#38B6FF', // teal — high attention, low load
+  focused: '#FF6B58', // teal — high attention, low load
   healthy: '#55B889', // green — balanced
   elevated: '#F4C84A', // warm yellow — elevated load
   fatigue: '#E28560', // orange — high load + low attention

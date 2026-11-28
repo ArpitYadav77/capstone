@@ -12,7 +12,7 @@ export function TrendBars({
   values,
   max,
   height = 120,
-  color = '#38B6FF',
+  color = '#FF6B58',
   highlightLast = true,
 }: TrendBarsProps) {
   const n = Math.max(values.length, 1)

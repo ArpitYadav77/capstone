@@ -176,7 +176,7 @@ export function AreaLineChart({
               x2={xAt(active)}
               y1={PAD.top}
               y2={PAD.top + plotH}
-              stroke="#38B6FF"
+              stroke="#FF6B58"
               strokeWidth={1}
               strokeDasharray="3 3"
               strokeOpacity={0.5}

@@ -63,7 +63,7 @@ function Scene({ points }: Props) {
       <directionalLight position={[3, 4, 5]} intensity={0.7} />
       <group ref={group}>
         {linePts.length > 1 && (
-          <Line points={linePts} color="#38B6FF" lineWidth={1.5} transparent opacity={0.32} />
+          <Line points={linePts} color="#FF6B58" lineWidth={1.5} transparent opacity={0.32} />
         )}
         {placed.map((pt, i) => (
           <mesh

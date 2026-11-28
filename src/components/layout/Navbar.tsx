@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { Logo } from './Logo'
-import { Button } from '@/components/ui/Button'
 import { NAV_LINKS } from '@/data/content'
 import { cn } from '@/lib/cn'
 
@@ -57,14 +56,13 @@ export function Navbar() {
           >
             Sign in
           </button>
-          <Button
-            variant="primary"
-            size="md"
+          <button
             onClick={() => navigate('/app/session')}
-            rightIcon={<ArrowRight className="h-4 w-4" />}
+            className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5ec6ff] to-[#38b6ff] px-6 text-[15px] font-medium text-[#06121f] shadow-[0_8px_24px_-8px_rgba(56,182,255,0.6)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fd6ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4ecd8]"
           >
             Start a check-in
-          </Button>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
         </div>
 
         {/* Mobile toggle */}
@@ -100,16 +98,16 @@ export function Navbar() {
                 </a>
               ))}
               <div className="mt-4 flex flex-col gap-3">
-                <Button
-                  variant="primary"
+                <button
                   onClick={() => {
                     setOpen(false)
                     navigate('/app/session')
                   }}
-                  rightIcon={<ArrowRight className="h-4 w-4" />}
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5ec6ff] to-[#38b6ff] px-6 font-medium text-[#06121f] transition-all duration-300 active:scale-[0.98]"
                 >
                   Start a check-in
-                </Button>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </button>
                 <button
                   onClick={() => {
                     setOpen(false)

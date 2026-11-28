@@ -13,8 +13,8 @@ interface LogoProps {
 export function Logo({ className, theme = 'light' }: LogoProps) {
   const cream = theme === 'cream'
   const dark = theme === 'dark'
-  const accent = cream ? '#2593d6' : dark ? '#57e0ff' : '#38B6FF'
-  const accent2 = cream ? '#2593d6' : dark ? '#69f0b4' : '#38B6FF'
+  const accent = cream ? '#2593d6' : dark ? '#57e0ff' : '#FF6B58'
+  const accent2 = cream ? '#2593d6' : dark ? '#69f0b4' : '#FF6B58'
 
   return (
     <a href="#top" className={cn('group inline-flex items-center gap-2.5', className)}>
@@ -35,14 +35,14 @@ export function Logo({ className, theme = 'light' }: LogoProps) {
       <span
         className={cn(
           'font-display text-[17px] font-semibold tracking-tight',
-          cream ? 'text-[#1b2430]' : 'text-ink',
+          cream ? 'text-[#1b2430]' : dark ? 'text-white' : 'text-ink',
         )}
       >
         DeskRobo
         <span
           className={cn(
             'ml-1.5 font-mono text-[11px] font-normal',
-            cream ? 'text-[#2593d6]' : 'text-teal',
+            cream ? 'text-[#2593d6]' : dark ? 'text-[#57e0ff]' : 'text-teal',
           )}
         >
           Neo

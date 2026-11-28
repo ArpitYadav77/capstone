@@ -23,25 +23,25 @@ const config: Config = {
         },
 
         // ────────────────────────────────────────────────────────────
-        //  Unified DARK product theme (navy + sky-blue) — the single source
-        //  of truth for the whole site. Token names are kept for a drop-in
-        //  cascade; `ivory`/`card`/`ink` now carry dark-theme values.
+        //  App/auth theme: Navy + Cream + Coral. Token names kept for a
+        //  drop-in cascade; the landing is hardcoded and keeps its own look.
+        //  ivory=navy bg · ink=cream text · teal=coral accent.
         // ────────────────────────────────────────────────────────────
-        ivory: '#070B14', // primary background (app main + landing)
-        sand: '#0B1322', // secondary background / sidebar
+        ivory: '#142130', // primary background (navy)
+        sand: '#0F1A27', // secondary background / sidebar
         card: {
-          DEFAULT: '#0F1826', // primary card surface
-          soft: '#0B1422', // soft card / inset surface
+          DEFAULT: '#1B2A3B', // primary card surface
+          soft: '#16232F', // soft card / inset surface
         },
         ink: {
-          DEFAULT: '#E8F0FB', // primary text (near-white)
-          soft: '#9FB2C9', // secondary text
-          muted: '#647387', // muted / tertiary text
+          DEFAULT: '#FEEDE0', // primary text (cream)
+          soft: '#CBBDB1', // secondary text (muted cream)
+          muted: '#8F8579', // muted / tertiary text
         },
-        line: 'rgba(255,255,255,0.10)', // hairline border on dark
+        line: 'rgba(254,237,224,0.12)', // cream-tinted hairline on navy
         teal: {
-          DEFAULT: '#38B6FF', // primary accent (sky blue)
-          soft: '#0F2A42', // accent tint fill (dark blue)
+          DEFAULT: '#FF6B58', // primary accent (coral)
+          soft: '#3A211C', // accent tint fill
         },
         positive: {
           DEFAULT: '#5CC98F', // healthy / focused
@@ -51,7 +51,7 @@ const config: Config = {
         warm: '#E7A54A', // warm orange — cognitive load / fatigue
         warning: '#E7A54A',
         danger: '#F0776E', // soft red — errors only
-        coral: '#E28560',
+        coral: '#FF6B58',
         lime: '#C6E85A',
       },
       fontFamily: {

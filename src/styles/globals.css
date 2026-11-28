@@ -11,19 +11,19 @@
   :root {
     color-scheme: dark;
 
-    --bg: #070b14; /* primary background (navy) */
-    --surface: #0b1322; /* secondary background / sidebar */
-    --surface-secondary: #0b1322;
-    --card: #0f1826; /* primary card surface */
-    --card-soft: #0b1422; /* soft / inset card */
+    --bg: #142130; /* primary background (navy) */
+    --surface: #0f1a27; /* secondary background / sidebar */
+    --surface-secondary: #0f1a27;
+    --card: #1b2a3b; /* primary card surface */
+    --card-soft: #16232f; /* soft / inset card */
 
-    --text: #e8f0fb; /* primary text (near-white) */
-    --text-muted: #9fb2c9; /* secondary text */
-    --text-subtle: #647387; /* muted / tertiary text */
-    --border: rgba(255, 255, 255, 0.1); /* hairline border on dark */
+    --text: #feede0; /* primary text (cream) */
+    --text-muted: #cbbdb1; /* secondary text */
+    --text-subtle: #8f8579; /* muted / tertiary text */
+    --border: rgba(254, 237, 224, 0.12); /* cream-tinted hairline on navy */
 
-    --accent: #38b6ff; /* primary accent (sky blue) */
-    --accent-soft: #0f2a42; /* accent tint */
+    --accent: #ff6b58; /* primary accent (coral) */
+    --accent-soft: #3a211c; /* accent tint */
     --positive: #5cc98f;
     --positive-soft: #10311f;
     --highlight: #f4c84a; /* warm yellow */
@@ -75,7 +75,7 @@
   }
 
   ::selection {
-    background: rgba(56, 182, 255, 0.3);
+    background: rgba(255, 107, 88, 0.3);
     color: #ffffff;
   }
 
@@ -111,15 +111,15 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b1322;
+    background: #0f1a27;
   }
   ::-webkit-scrollbar-thumb {
-    background: #26354c;
+    background: #2a3b4e;
     border-radius: 8px;
-    border: 2px solid #0b1322;
+    border: 2px solid #0f1a27;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #34465f;
+    background: #35485c;
   }
 }
 
@@ -154,7 +154,7 @@
   }
 
   .accent-glow {
-    text-shadow: 0 0 24px rgba(56, 182, 255, 0.3);
+    text-shadow: 0 0 24px rgba(255, 107, 88, 0.3);
   }
 
   /* ────────────────────────────────────────────────────────────────
@@ -173,7 +173,7 @@
   .interactive-card:hover {
     transform: translateY(-3px) scale(1.01);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    border-color: rgba(56, 182, 255, 0.4);
+    border-color: rgba(255, 107, 88, 0.4);
   }
 
   /* Chart containers — a smaller 2px lift so charts stay readable. */
@@ -186,7 +186,7 @@
   .interactive-chart:hover {
     transform: translateY(-2px);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    border-color: rgba(56, 182, 255, 0.3);
+    border-color: rgba(255, 107, 88, 0.3);
   }
 
   /* Media (image / video) — subtle zoom; wrapper must clip overflow. */
