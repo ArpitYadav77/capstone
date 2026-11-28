@@ -23,33 +23,34 @@ const config: Config = {
         },
 
         // ────────────────────────────────────────────────────────────
-        //  Unified warm/light product theme — the single source of truth
-        //  for both the landing page and the application.
+        //  Unified DARK product theme (navy + sky-blue) — the single source
+        //  of truth for the whole site. Token names are kept for a drop-in
+        //  cascade; `ivory`/`card`/`ink` now carry dark-theme values.
         // ────────────────────────────────────────────────────────────
-        ivory: '#F5F3EE', // primary background (app main + landing)
-        sand: '#ECEAE4', // secondary background / sidebar
+        ivory: '#070B14', // primary background (app main + landing)
+        sand: '#0B1322', // secondary background / sidebar
         card: {
-          DEFAULT: '#FFFFFF', // primary card surface
-          soft: '#F0EEE8', // soft card / inset surface
+          DEFAULT: '#0F1826', // primary card surface
+          soft: '#0B1422', // soft card / inset surface
         },
         ink: {
-          DEFAULT: '#171717', // primary text
-          soft: '#66645E', // secondary text
-          muted: '#8A8881', // muted / tertiary text
+          DEFAULT: '#E8F0FB', // primary text (near-white)
+          soft: '#9FB2C9', // secondary text
+          muted: '#647387', // muted / tertiary text
         },
-        line: '#DCD9D1', // hairline border (name kept: existing border-line updates)
+        line: 'rgba(255,255,255,0.10)', // hairline border on dark
         teal: {
-          DEFAULT: '#12AFC2', // primary accent
-          soft: '#DDF7F7', // accent light (tint fills)
+          DEFAULT: '#38B6FF', // primary accent (sky blue)
+          soft: '#0F2A42', // accent tint fill (dark blue)
         },
         positive: {
-          DEFAULT: '#55B889', // healthy / focused
-          soft: '#E3F5EA',
+          DEFAULT: '#5CC98F', // healthy / focused
+          soft: '#10311F',
         },
         highlight: '#F4C84A', // warm yellow (fills, badges)
-        warm: '#E7A54A', // warm orange — cognitive load / fatigue text
+        warm: '#E7A54A', // warm orange — cognitive load / fatigue
         warning: '#E7A54A',
-        danger: '#D96B63', // soft red — errors only
+        danger: '#F0776E', // soft red — errors only
         coral: '#E28560',
         lime: '#C6E85A',
       },
@@ -68,9 +69,9 @@ const config: Config = {
         card: '18px',
       },
       boxShadow: {
-        // Soft, warm card shadow used across the light application surfaces.
-        card: '0 8px 30px rgba(30, 30, 20, 0.05)',
-        'card-hover': '0 14px 40px rgba(30, 30, 20, 0.08)',
+        // Deep shadow for dark surfaces.
+        card: '0 14px 40px rgba(0, 0, 0, 0.45)',
+        'card-hover': '0 20px 50px rgba(0, 0, 0, 0.55)',
         // Bright glows — reserved for the 3D NEO product lighting only.
         glow: '0 0 40px -12px rgba(87, 224, 255, 0.35)',
         'glow-green': '0 0 40px -12px rgba(105, 240, 180, 0.35)',

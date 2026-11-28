@@ -36,7 +36,7 @@ export function RadialGauge({
     <div className="flex flex-col items-center gap-3">
       <div className="relative" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90">
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ECEAE4" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#1a2537" strokeWidth={stroke} />
           <motion.circle
             cx={size / 2}
             cy={size / 2}

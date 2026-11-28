@@ -55,16 +55,16 @@ export function CognitiveDepth2D({ points, height = 300 }: Props) {
     <div ref={ref} className="relative w-full select-none" style={{ height }}>
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible">
         {/* Axis frame */}
-        <line x1={PAD.left} y1={PAD.top} x2={PAD.left} y2={height - PAD.bottom} stroke="#DCD9D1" strokeWidth={1} />
+        <line x1={PAD.left} y1={PAD.top} x2={PAD.left} y2={height - PAD.bottom} stroke="#22304a" strokeWidth={1} />
         <line
           x1={PAD.left}
           y1={height - PAD.bottom}
           x2={width - PAD.right}
           y2={height - PAD.bottom}
-          stroke="#DCD9D1"
+          stroke="#22304a"
           strokeWidth={1}
         />
-        <text x={PAD.left} y={height - 8} fill="#8A8881" style={{ fontSize: 10, fontFamily: 'JetBrains Mono, monospace' }}>
+        <text x={PAD.left} y={height - 8} fill="#647387" style={{ fontSize: 10, fontFamily: 'JetBrains Mono, monospace' }}>
           Focus →
         </text>
         <text
@@ -72,7 +72,7 @@ export function CognitiveDepth2D({ points, height = 300 }: Props) {
           y={14}
           transform="rotate(-90)"
           textAnchor="middle"
-          fill="#8A8881"
+          fill="#647387"
           style={{ fontSize: 10, fontFamily: 'JetBrains Mono, monospace' }}
         >
           Load ↑
@@ -83,7 +83,7 @@ export function CognitiveDepth2D({ points, height = 300 }: Props) {
           <motion.path
             d={line}
             fill="none"
-            stroke="#12AFC2"
+            stroke="#38B6FF"
             strokeOpacity={0.28}
             strokeWidth={1.5}
             initial={reduce ? false : { pathLength: 0 }}

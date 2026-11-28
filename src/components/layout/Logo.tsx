@@ -2,24 +2,26 @@ import { cn } from '@/lib/cn'
 
 interface LogoProps {
   className?: string
-  theme?: 'dark' | 'light'
+  /** 'light'/'dark' = light text (dark surfaces); 'cream' = dark text (cream bar). */
+  theme?: 'dark' | 'light' | 'cream'
 }
 
 /**
- * DeskRobo wordmark with a small neural glyph. "Neo" is the assistant persona.
- * `theme` adapts it for the light landing vs the dark app.
+ * DeskRobo wordmark with a small neural glyph. On the dark app/landing the text
+ * is light; on the cream navbar it's dark.
  */
 export function Logo({ className, theme = 'light' }: LogoProps) {
-  const light = theme === 'light'
-  const accent = light ? '#12AFC2' : '#57e0ff'
-  const accent2 = light ? '#12AFC2' : '#69f0b4'
+  const cream = theme === 'cream'
+  const dark = theme === 'dark'
+  const accent = cream ? '#2593d6' : dark ? '#57e0ff' : '#38B6FF'
+  const accent2 = cream ? '#2593d6' : dark ? '#69f0b4' : '#38B6FF'
 
   return (
     <a href="#top" className={cn('group inline-flex items-center gap-2.5', className)}>
       <span
         className={cn(
           'relative grid h-8 w-8 place-items-center rounded-lg border',
-          light ? 'border-ink/10 bg-ink/[0.03]' : 'border-white/10 bg-white/[0.02]',
+          cream ? 'border-black/10 bg-black/[0.04]' : 'border-white/10 bg-white/[0.04]',
         )}
       >
         <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" aria-hidden>
@@ -33,11 +35,16 @@ export function Logo({ className, theme = 'light' }: LogoProps) {
       <span
         className={cn(
           'font-display text-[17px] font-semibold tracking-tight',
-          light ? 'text-ink' : 'text-white',
+          cream ? 'text-[#1b2430]' : 'text-ink',
         )}
       >
         DeskRobo
-        <span className={cn('ml-1.5 font-mono text-[11px] font-normal', light ? 'text-teal' : 'text-neon-cyan/70')}>
+        <span
+          className={cn(
+            'ml-1.5 font-mono text-[11px] font-normal',
+            cream ? 'text-[#2593d6]' : 'text-teal',
+          )}
+        >
           Neo
         </span>
       </span>

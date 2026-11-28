@@ -123,7 +123,7 @@ export function AreaLineChart({
             x2={width - PAD.right}
             y1={yAt(v)}
             y2={yAt(v)}
-            stroke="#DCD9D1"
+            stroke="#22304a"
             strokeWidth={1}
             strokeOpacity={0.5}
           />
@@ -176,7 +176,7 @@ export function AreaLineChart({
               x2={xAt(active)}
               y1={PAD.top}
               y2={PAD.top + plotH}
-              stroke="#12AFC2"
+              stroke="#38B6FF"
               strokeWidth={1}
               strokeDasharray="3 3"
               strokeOpacity={0.5}
@@ -203,7 +203,7 @@ export function AreaLineChart({
               x={xAt(i)}
               y={height - 6}
               textAnchor="middle"
-              fill="#8A8881"
+              fill="#647387"
               style={{ fontSize: 10, fontFamily: 'JetBrains Mono, monospace' }}
             >
               {formatDayShort(d.date)}

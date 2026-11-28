@@ -9,29 +9,29 @@
      matching Tailwind color tokens) rather than hard-coding colors.
      ──────────────────────────────────────────────────────────────── */
   :root {
-    color-scheme: light;
+    color-scheme: dark;
 
-    --bg: #f5f3ee; /* primary background */
-    --surface: #eceae4; /* secondary background / sidebar */
-    --surface-secondary: #eceae4;
-    --card: #ffffff; /* primary card surface */
-    --card-soft: #f0eee8; /* soft / inset card */
+    --bg: #070b14; /* primary background (navy) */
+    --surface: #0b1322; /* secondary background / sidebar */
+    --surface-secondary: #0b1322;
+    --card: #0f1826; /* primary card surface */
+    --card-soft: #0b1422; /* soft / inset card */
 
-    --text: #171717; /* primary text */
-    --text-muted: #66645e; /* secondary text */
-    --text-subtle: #8a8881; /* muted / tertiary text */
-    --border: #dcd9d1; /* hairline border */
+    --text: #e8f0fb; /* primary text (near-white) */
+    --text-muted: #9fb2c9; /* secondary text */
+    --text-subtle: #647387; /* muted / tertiary text */
+    --border: rgba(255, 255, 255, 0.1); /* hairline border on dark */
 
-    --accent: #12afc2; /* primary accent (teal) */
-    --accent-soft: #ddf7f7; /* accent tint */
-    --positive: #55b889;
-    --positive-soft: #e3f5ea;
+    --accent: #38b6ff; /* primary accent (sky blue) */
+    --accent-soft: #0f2a42; /* accent tint */
+    --positive: #5cc98f;
+    --positive-soft: #10311f;
     --highlight: #f4c84a; /* warm yellow */
     --warning: #e7a54a; /* warm orange */
-    --danger: #d96b63; /* soft red */
+    --danger: #f0776e; /* soft red */
 
     --radius: 18px;
-    --shadow: 0 8px 30px rgba(30, 30, 20, 0.05);
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
 
     /* Legacy aliases kept for any remaining references. */
     --fg: var(--text);
@@ -75,8 +75,8 @@
   }
 
   ::selection {
-    background: rgba(18, 175, 194, 0.18);
-    color: #171717;
+    background: rgba(56, 182, 255, 0.3);
+    color: #ffffff;
   }
 
   /* Consistent keyboard focus across every interactive element (a11y). */
@@ -105,21 +105,21 @@
     top: 16px;
   }
 
-  /* Slim, warm-neutral scrollbar. */
+  /* Slim dark scrollbar. */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #eceae4;
+    background: #0b1322;
   }
   ::-webkit-scrollbar-thumb {
-    background: #dcd9d1;
+    background: #26354c;
     border-radius: 8px;
-    border: 2px solid #eceae4;
+    border: 2px solid #0b1322;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #c9c5bb;
+    background: #34465f;
   }
 }
 
@@ -147,14 +147,14 @@
   }
 
   .text-gradient {
-    background: linear-gradient(180deg, #2a2a2a 0%, #6b6862 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #9fb2c9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .accent-glow {
-    text-shadow: 0 0 24px rgba(18, 175, 194, 0.25);
+    text-shadow: 0 0 24px rgba(56, 182, 255, 0.3);
   }
 
   /* ────────────────────────────────────────────────────────────────
@@ -172,8 +172,8 @@
   }
   .interactive-card:hover {
     transform: translateY(-3px) scale(1.01);
-    box-shadow: 0 16px 44px rgba(30, 30, 20, 0.09);
-    border-color: rgba(18, 175, 194, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    border-color: rgba(56, 182, 255, 0.4);
   }
 
   /* Chart containers — a smaller 2px lift so charts stay readable. */
@@ -185,8 +185,8 @@
   }
   .interactive-chart:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 44px rgba(30, 30, 20, 0.09);
-    border-color: rgba(18, 175, 194, 0.28);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    border-color: rgba(56, 182, 255, 0.3);
   }
 
   /* Media (image / video) — subtle zoom; wrapper must clip overflow. */

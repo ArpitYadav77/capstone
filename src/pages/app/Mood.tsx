@@ -131,8 +131,8 @@ export function Mood() {
                 yMax={5}
                 height={180}
                 ariaLabel="Mood valence over the last 14 days"
-                series={[{ key: 'mood', color: '#12AFC2', label: 'Mood', fill: true }]}
-                tooltipFields={[{ key: 'mood', label: 'Mood', unit: '/5', color: '#12AFC2' }]}
+                series={[{ key: 'mood', color: '#38B6FF', label: 'Mood', fill: true }]}
+                tooltipFields={[{ key: 'mood', label: 'Mood', unit: '/5', color: '#38B6FF' }]}
               />
             </div>
           ) : (

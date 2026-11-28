@@ -35,7 +35,7 @@ export function Navbar() {
     >
       <nav className="container-x flex h-[72px] items-center justify-between md:h-[88px]">
         {/* Dark-on-cream wordmark. */}
-        <Logo theme="light" />
+        <Logo theme="cream" />
 
         {/* Desktop links */}
         <div className="hidden items-center gap-1 md:flex">
@@ -43,7 +43,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-4 py-2 text-base text-ink-soft transition-colors hover:text-ink"
+              className="rounded-full px-4 py-2 text-base text-[#5a4c3a] transition-colors hover:text-[#1b2430]"
             >
               {link.label}
             </a>
@@ -53,12 +53,12 @@ export function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           <button
             onClick={() => navigate('/login')}
-            className="text-base font-medium text-ink-soft transition-colors hover:text-ink"
+            className="text-base font-medium text-[#5a4c3a] transition-colors hover:text-[#1b2430]"
           >
             Sign in
           </button>
           <Button
-            variant="ink"
+            variant="primary"
             size="md"
             onClick={() => navigate('/app/session')}
             rightIcon={<ArrowRight className="h-4 w-4" />}
@@ -69,7 +69,7 @@ export function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="grid h-11 w-11 place-items-center rounded-lg border border-ink/15 text-ink md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-lg border border-black/15 text-[#1b2430] md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
@@ -82,7 +82,7 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="border-t border-ink/10 bg-[#f4ecd8]/98 backdrop-blur-md md:hidden"
+            className="border-t border-black/10 bg-[#f4ecd8]/98 backdrop-blur-md md:hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -94,14 +94,14 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-3 text-lg text-ink transition-colors hover:bg-ink/[0.04]"
+                  className="rounded-lg px-3 py-3 text-lg text-[#1b2430] transition-colors hover:bg-black/[0.05]"
                 >
                   {link.label}
                 </a>
               ))}
               <div className="mt-4 flex flex-col gap-3">
                 <Button
-                  variant="ink"
+                  variant="primary"
                   onClick={() => {
                     setOpen(false)
                     navigate('/app/session')
@@ -115,7 +115,7 @@ export function Navbar() {
                     setOpen(false)
                     navigate('/login')
                   }}
-                  className="rounded-lg px-3 py-3 text-left text-lg text-ink-soft transition-colors hover:bg-ink/[0.04]"
+                  className="rounded-lg px-3 py-3 text-left text-lg text-[#5a4c3a] transition-colors hover:bg-black/[0.05]"
                 >
                   Sign in
                 </button>
